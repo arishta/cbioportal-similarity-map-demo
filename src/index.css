@@ -1,0 +1,41 @@
+:root {
+  --bg: #0f1419;
+  --panel: #1a2332;
+  --text: #e7ecf3;
+  --muted: #8b9bb4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.type-filter-scroll {
+  scrollbar-color: #3d4f64 #151c28;
+  scrollbar-width: thin;
+}
+
+.type-filter-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.type-filter-scroll::-webkit-scrollbar-track {
+  background: #151c28;
+}
+
+.type-filter-scroll::-webkit-scrollbar-thumb {
+  background: #3d4f64;
+  border-radius: 4px;
+}

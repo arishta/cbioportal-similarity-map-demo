@@ -1,0 +1,14 @@
+# Monorepo: in Netlify UI set "Base directory" to this folder (e.g. gsoc/similarity-maps-demo).
+
+[build]
+  command = "python3 coordinate_generator.py && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# SPA fallback (harmless for this single-page app)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

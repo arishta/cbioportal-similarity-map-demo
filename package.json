@@ -1,0 +1,24 @@
+{
+  "name": "similarity-maps-demo",
+  "private": true,
+  "version": "0.0.1",
+  "homepage": "https://arishta.github.io/cbioportal-similarity-map-demo/",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:site": "python3 coordinate_generator.py && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@deck.gl/core": "^9.0.38",
+    "@deck.gl/layers": "^9.0.38",
+    "@deck.gl/react": "^9.0.38",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.0.3"
+  }
+}

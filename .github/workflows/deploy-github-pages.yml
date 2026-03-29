@@ -1,0 +1,64 @@
+# Deploy when this folder is the GitHub repository root.
+# Target: https://arishta.github.io/cbioportal-similarity-map-demo/
+# Repo name must be cbioportal-similarity-map-demo (base path = /cbioportal-similarity-map-demo/).
+# Settings → Pages → Source: GitHub Actions.
+
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Set base path for GitHub Pages
+        id: pages_base
+        run: |
+          R="${{ github.event.repository.name }}"
+          if [[ "$R" == *.github.io ]]; then
+            echo "base=/" >> "$GITHUB_OUTPUT"
+          else
+            echo "base=/${R}/" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install & build
+        env:
+          DEPLOY_BASE: ${{ steps.pages_base.outputs.base }}
+        run: |
+          npm ci
+          python3 coordinate_generator.py
+          npm run build
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,6 @@
+{
+  "buildCommand": "python3 coordinate_generator.py && npm run build",
+  "outputDirectory": "dist",
+  "framework": null,
+  "installCommand": "npm ci"
+}
